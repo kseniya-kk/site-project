@@ -11,39 +11,48 @@ document.querySelectorAll('.nav a').forEach(link => {
   });
 });
 
-document.querySelectorAll('.faq-question').forEach(btn => {
-  btn.addEventListener('click', () => {
-    btn.parentElement.classList.toggle('active');
+document.querySelectorAll('.faq-question').forEach(button => {
+  button.addEventListener('click', () => {
+    button.parentElement.classList.toggle('active');
   });
 });
 
 const form = document.getElementById('contactForm');
 const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
+const agreeCheckbox = document.getElementById('agree');
+
 const nameError = document.getElementById('nameError');
 const emailError = document.getElementById('emailError');
+const agreeError = document.getElementById('agreeError');
 const successMsg = document.getElementById('successMsg');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  let ok = true;
+  let isValid = true;
 
   nameError.textContent = '';
   emailError.textContent = '';
+  agreeError.textContent = '';
   successMsg.textContent = '';
 
-  if (nameInput.value.trim().length < 2) {
+  if (nameInput.value.trim() === '') {
     nameError.textContent = 'Введите ваше имя';
-    ok = false;
+    isValid = false;
   }
 
   if (!emailInput.value.includes('@') || !emailInput.value.includes('.')) {
     emailError.textContent = 'Введите правильный Email';
-    ok = false;
+    isValid = false;
   }
 
-  if (ok) {
-    successMsg.textContent = 'Заявка отправлена! Мы скоро свяжемся с вами.';
+  if (!agreeCheckbox.checked) {
+    agreeError.textContent = 'Необходимо дать согласие на обработку данных';
+    isValid = false;
+  }
+
+  if (isValid) {
+    successMsg.textContent = 'Заявка успешно отправлена!';
     form.reset();
   }
 });
