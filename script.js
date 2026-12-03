@@ -84,28 +84,3 @@ form.addEventListener('submit', (e) => {
     form.reset();
   }
 });
-
-const heroSection = document.querySelector('.hero');
-let isHorizontal = true;
-
-if (heroSection) {
-  setInterval(() => {
-    const line = document.createElement('span');
-    line.classList.add('cyber-line');
-
-    if (isHorizontal) {
-      line.classList.add('horizontal');
-      line.style.top = Math.floor(Math.random() * 100) + '%';
-    } else {
-      line.classList.add('vertical');
-      line.style.left = Math.floor(Math.random() * 100) + '%';
-    }
-
-    isHorizontal = !isHorizontal;
-    heroSection.appendChild(line);
-
-    setTimeout(() => {
-      line.remove();
-    }, 2000);
-  }, 250);
-}
