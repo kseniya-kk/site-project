@@ -17,6 +17,34 @@ document.querySelectorAll('.faq-question').forEach(button => {
   });
 });
 
+document.querySelectorAll('.link-more').forEach(button => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.blog-card');
+    card.classList.toggle('open');
+    button.textContent = card.classList.contains('open') ? 'Свернуть ↑' : 'Читать статью →';
+  });
+});
+
+const modal = document.getElementById('privacyModal');
+const closePrivacy = document.getElementById('closePrivacy');
+
+document.querySelectorAll('.open-privacy').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.classList.add('show');
+  });
+});
+
+closePrivacy.addEventListener('click', () => {
+  modal.classList.remove('show');
+});
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.classList.remove('show');
+  }
+});
+
 const form = document.getElementById('contactForm');
 const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
