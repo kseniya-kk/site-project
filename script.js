@@ -17,11 +17,11 @@ document.querySelectorAll('.faq-question').forEach(button => {
   });
 });
 
-document.querySelectorAll('.link-more').forEach(button => {
-  button.addEventListener('click', () => {
-    const card = button.closest('.blog-card');
+document.querySelectorAll('.blog-card').forEach(card => {
+  card.addEventListener('click', () => {
     card.classList.toggle('open');
-    button.textContent = card.classList.contains('open') ? 'Свернуть ↑' : 'Читать статью →';
+    const btn = card.querySelector('.link-more');
+    btn.textContent = card.classList.contains('open') ? 'Свернуть ↑' : 'Нажмите, чтобы прочитать →';
   });
 });
 
