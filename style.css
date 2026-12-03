@@ -542,6 +542,43 @@
     display: flex;
   }
   .hero h1 {
+    
     font-size: 28px;
+  }
+}
+
+.cyber-line {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cyber-line.horizontal {
+  height: 2px;
+  width: 140px;
+  left: -150px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #ffffff);
+  box-shadow: 0 0 8px #38bdf8;
+  animation: flyRight 2.2s linear forwards;
+}
+
+.cyber-line.vertical {
+  width: 2px;
+  height: 140px;
+  top: -150px;
+  background: linear-gradient(180deg, transparent, #60a5fa, #ffffff);
+  box-shadow: 0 0 8px #60a5fa;
+  animation: flyDown 2.2s linear forwards;
+}
+
+@keyframes flyRight {
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes flyDown {
+  to {
+    transform: translateY(600px);
   }
 }
