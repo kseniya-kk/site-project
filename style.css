@@ -79,17 +79,19 @@ body {
   text-align: center;
   padding: 140px 20px;
   overflow: hidden;
-  background-color: #0b1120;
+  background-color: #050b18;
 }
 
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(11, 17, 32, 0.45), rgba(11, 17, 32, 0.65)),
-                    url('https://pexels.com');
+  background-color: #050b18;
+  background-image: 
+    radial-gradient(circle at 75% 45%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 58, 138, 0.15) 35%, transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='800' height='500' viewBox='0 0 800 500'%3E%3Cg fill='none' stroke='%2338bdf8'%3E%3Ccircle cx='580' cy='250' r='170' stroke-width='1.5' stroke-opacity='0.35'/%3E%3Ccircle cx='580' cy='250' r='130' stroke-width='1' stroke-dasharray='6 6' stroke-opacity='0.45'/%3E%3Cellipse cx='580' cy='250' rx='170' ry='60' stroke-width='1.2' stroke-opacity='0.35'/%3E%3Cellipse cx='580' cy='250' rx='60' ry='170' stroke-width='1.2' stroke-opacity='0.35'/%3E%3Cpath d='M0 120 L220 120 L280 180 L430 180 M0 360 L180 360 L250 290 L415 290 M120 0 L120 90 L190 160 M320 500 L320 390 L440 310' stroke-width='1.5' stroke-opacity='0.3'/%3E%3C/g%3E%3Cg fill='%237dd3fc'%3E%3Ccircle cx='430' cy='180' r='4'/%3E%3Ccircle cx='415' cy='290' r='4'/%3E%3Ccircle cx='440' cy='310' r='3.5'/%3E%3Ccircle cx='580' cy='80' r='4'/%3E%3Ccircle cx='750' cy='250' r='4'/%3E%3Ccircle cx='520' cy='190' r='3'/%3E%3Ccircle cx='640' cy='310' r='3.5'/%3E%3Ccircle cx='220' cy='120' r='3'/%3E%3Ccircle cx='180' cy='360' r='3'/%3E%3C/g%3E%3C/svg%3E");
   background-size: cover;
   background-position: center;
-  animation: zoomBg 18s ease-in-out infinite alternate;
+  animation: zoomBg 14s ease-in-out infinite alternate;
   z-index: 1;
 }
 
