@@ -77,8 +77,21 @@ body {
   color: #ffffff;
   text-align: center;
   padding: 130px 20px;
-  background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)),
-              url('https://unsplash.com') center/cover no-repeat;
+  background-color: #0f172a;
+  background-image: 
+    linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 58, 138, 0.82)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2360a5fa' stroke-width='1.5' stroke-opacity='0.25'%3E%3Cpath d='M0 60h120M60 0v120'/%3E%3Cpath d='M25 45l-12 15 12 15M95 45l12 15-12 15M68 40l-16 40'/%3E%3Ccircle cx='60' cy='60' r='48' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: center;
+  animation: moveBg 25s linear infinite;
+}
+
+@keyframes moveBg {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 240px 120px;
+  }
 }
 
 .hero h1 {
@@ -191,6 +204,7 @@ body {
 
 .blog-grid {
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  align-items: start;
 }
 
 .blog-card {
@@ -207,16 +221,32 @@ body {
   padding: 4px 10px;
   border-radius: 4px;
   margin-bottom: 12px;
-  align-self: flex-start;
   font-weight: bold;
+}
+
+.full-article {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #edf2f7;
+  color: #4a5568;
+  font-size: 15px;
+}
+
+.blog-card.open .full-article {
+  display: block;
 }
 
 .link-more {
   margin-top: 16px;
   color: #2b6cb0;
-  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 15px;
   font-weight: bold;
-  display: inline-block;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
 }
 
 .faq-list {
@@ -319,6 +349,45 @@ body {
 .footer a {
   color: #63b3ed;
   text-decoration: none;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  max-width: 480px;
+  width: 100%;
+  padding: 28px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.modal-box h3 {
+  margin-bottom: 12px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #718096;
 }
 
 @media (max-width: 768px) {
