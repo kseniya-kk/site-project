@@ -1,18 +1,19 @@
 const ADMIN_PASSWORD = 'admin';
-const STORAGE_KEY = 'webstudio_cms_v6';
+const STORAGE_KEY = 'webstudio_cms_v15';
+
+const P_HOST = 'https://pexels.com';
+const P_PATH = '/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1600';
 
 const defaultHeroData = {
   title: 'Делаем сайты, которые приносят клиентов',
   subtitle: 'Разрабатываем современные лендинги, интернет-магазины и помогаем продвинуть их в поиске.',
   btnText: 'Оставить заявку',
   btnColor: '#2b6cb0',
-  bgUrl: 'https://pexels.com',
-  overlayOpacity: 60,
-  showGrid: false
+  bgUrl: P_HOST + P_PATH,
+  overlayOpacity: 60
 };
 
 const heroBg = document.getElementById('heroBg');
-const heroGridOverlay = document.getElementById('heroGridOverlay');
 const heroTitle = document.getElementById('heroTitle');
 const heroSubtitle = document.getElementById('heroSubtitle');
 const heroBtn = document.getElementById('heroBtn');
@@ -23,16 +24,11 @@ function applyHeroData(data) {
   heroBtn.textContent = data.btnText;
   heroBtn.style.backgroundColor = data.btnColor;
 
+  const bgImageSrc = (data.bgUrl && data.bgUrl.trim() !== '') ? data.bgUrl : defaultHeroData.bgUrl;
   const alphaTop = (data.overlayOpacity / 100).toFixed(2);
   const alphaBottom = Math.min(0.95, (data.overlayOpacity / 100) + 0.1).toFixed(2);
 
-  heroBg.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, ${alphaTop}), rgba(15, 23, 42, ${alphaBottom})), url('${data.bgUrl}')`;
-
-  if (data.showGrid) {
-    heroGridOverlay.classList.add('visible');
-  } else {
-    heroGridOverlay.classList.remove('visible');
-  }
+  heroBg.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, ${alphaTop}), rgba(15, 23, 42, ${alphaBottom})), url('${bgImageSrc}')`;
 }
 
 function loadHeroData() {
@@ -56,6 +52,8 @@ const adminLoginModal = document.getElementById('adminLoginModal');
 const closeAdminLogin = document.getElementById('closeAdminLogin');
 const adminPassInput = document.getElementById('adminPassInput');
 const togglePassVisibility = document.getElementById('togglePassVisibility');
+const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+const eyeOpenIcon = document.getElementById('eyeOpenIcon');
 const adminPassError = document.getElementById('adminPassError');
 const adminLoginSubmit = document.getElementById('adminLoginSubmit');
 
@@ -74,7 +72,6 @@ const editHeroImgUrl = document.getElementById('editHeroImgUrl');
 const editHeroImgFile = document.getElementById('editHeroImgFile');
 const editHeroOverlay = document.getElementById('editHeroOverlay');
 const overlayValueLabel = document.getElementById('overlayValueLabel');
-const editHeroGrid = document.getElementById('editHeroGrid');
 
 const cmsExportCode = document.getElementById('cmsExportCode');
 const copyExportBtn = document.getElementById('copyExportBtn');
@@ -108,7 +105,6 @@ function openEditor() {
 
   editHeroOverlay.value = draftData.overlayOpacity;
   overlayValueLabel.textContent = `${draftData.overlayOpacity}%`;
-  editHeroGrid.checked = draftData.showGrid;
 
   adminSaveMsg.textContent = '';
   copyToast.textContent = '';
@@ -121,6 +117,9 @@ openAdminBtn.addEventListener('click', () => {
     openEditor();
   } else {
     adminPassInput.value = '';
+    adminPassInput.type = 'password';
+    eyeClosedIcon.style.display = 'block';
+    eyeOpenIcon.style.display = 'none';
     adminPassError.textContent = '';
     adminLoginModal.classList.add('show');
     adminPassInput.focus();
@@ -128,7 +127,10 @@ openAdminBtn.addEventListener('click', () => {
 });
 
 togglePassVisibility.addEventListener('click', () => {
-  adminPassInput.type = adminPassInput.type === 'password' ? 'text' : 'password';
+  const isHidden = adminPassInput.type === 'password';
+  adminPassInput.type = isHidden ? 'text' : 'password';
+  eyeClosedIcon.style.display = isHidden ? 'none' : 'block';
+  eyeOpenIcon.style.display = isHidden ? 'block' : 'none';
 });
 
 closeAdminLogin.addEventListener('click', () => adminLoginModal.classList.remove('show'));
@@ -202,11 +204,6 @@ editHeroOverlay.addEventListener('input', (e) => {
   applyHeroData(draftData);
 });
 
-editHeroGrid.addEventListener('change', (e) => {
-  draftData.showGrid = e.target.checked;
-  applyHeroData(draftData);
-});
-
 saveAdminBtn.addEventListener('click', () => {
   const finalData = {
     ...draftData,
@@ -220,10 +217,10 @@ saveAdminBtn.addEventListener('click', () => {
     applyHeroData(currentHeroData);
     updateExportTextarea();
     adminSaveMsg.style.color = '#10b981';
-    adminSaveMsg.textContent = '✓ Изменения сохранены!';
+    adminSaveMsg.textContent = 'Изменения успешно сохранены.';
   } catch (err) {
     adminSaveMsg.style.color = '#f87171';
-    adminSaveMsg.textContent = 'Фото слишком большое для браузера. Вставьте ссылку.';
+    adminSaveMsg.textContent = 'Фото слишком большое для памяти браузера. Вставьте ссылку.';
   }
 });
 
@@ -233,13 +230,13 @@ resetAdminBtn.addEventListener('click', () => {
   applyHeroData(currentHeroData);
   openEditor();
   adminSaveMsg.style.color = '#38bdf8';
-  adminSaveMsg.textContent = '↺ Настройки сброшены.';
+  adminSaveMsg.textContent = 'Настройки сброшены по умолчанию.';
 });
 
 copyExportBtn.addEventListener('click', () => {
   cmsExportCode.select();
   navigator.clipboard.writeText(cmsExportCode.value);
-  copyToast.textContent = '✓ Скопировано!';
+  copyToast.textContent = 'Код скопирован в буфер обмена.';
   setTimeout(() => { copyToast.textContent = ''; }, 3000);
 });
 
