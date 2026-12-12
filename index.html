@@ -1,23 +1,21 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WebStudio — Создание сайтов</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
   <header class="header">
     <div class="container header-wrap">
       <a href="#" class="logo">WebStudio</a>
-      
       <button class="burger" id="burger" aria-label="Меню">
         <span></span>
         <span></span>
         <span></span>
       </button>
-
       <nav class="nav" id="nav">
         <a href="#services">Услуги</a>
         <a href="#about">Как работаем</a>
@@ -30,13 +28,13 @@
   </header>
 
   <main>
-    <section class="hero" style="background-color: #060d1f; background-image: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.35) 0%, rgba(6, 13, 31, 0.92) 75%), linear-gradient(to right, rgba(56, 189, 248, 0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.28) 1px, transparent 1px); background-size: 100% 100%, 32px 32px, 32px 32px;">
-
-      <div class="hero-bg"></div>
+    <section class="hero" id="heroSection">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-grid-overlay" id="heroGridOverlay"></div>
       <div class="container hero-content">
-        <h1 class="fade-in">Делаем сайты, которые приносят клиентов</h1>
-        <p class="fade-in delay-1">Разрабатываем современные лендинги, интернет-магазины и помогаем продвинуть их в поиске.</p>
-        <a href="#contacts" class="btn fade-in delay-2">Оставить заявку</a>
+        <h1 class="fade-in" id="heroTitle">Делаем сайты, которые приносят клиентов</h1>
+        <p class="fade-in delay-1" id="heroSubtitle">Разрабатываем современные лендинги, интернет-магазины и помогаем продвинуть их в поиске.</p>
+        <a href="#contacts" class="btn fade-in delay-2" id="heroBtn">Оставить заявку</a>
       </div>
     </section>
 
@@ -72,26 +70,10 @@
       <div class="container">
         <h2>Как идет работа</h2>
         <div class="grid">
-          <div class="step">
-            <div class="num">1</div>
-            <h3>Знакомство</h3>
-            <p>Обсуждаем вашу идею и решаем, каким должен быть будущий сайт.</p>
-          </div>
-          <div class="step">
-            <div class="num">2</div>
-            <h3>Макет</h3>
-            <p>Продумываем структуру страниц и подбираем подходящий стиль.</p>
-          </div>
-          <div class="step">
-            <div class="num">3</div>
-            <h3>Разработка</h3>
-            <p>Верстаем страницы, добавляем анимации и проверяем работу кнопок.</p>
-          </div>
-          <div class="step">
-            <div class="num">4</div>
-            <h3>Запуск</h3>
-            <p>Выкладываем готовый сайт в интернет и передаем все доступы вам.</p>
-          </div>
+          <div class="step"><div class="num">1</div><h3>Знакомство</h3><p>Обсуждаем вашу идею и решаем, каким должен быть будущий сайт.</p></div>
+          <div class="step"><div class="num">2</div><h3>Макет</h3><p>Продумываем структуру страниц и подбираем подходящий стиль.</p></div>
+          <div class="step"><div class="num">3</div><h3>Разработка</h3><p>Верстаем страницы, добавляем анимации и проверяем работу кнопок.</p></div>
+          <div class="step"><div class="num">4</div><h3>Запуск</h3><p>Выкладываем готовый сайт в интернет и передаем все доступы вам.</p></div>
         </div>
       </div>
     </section>
@@ -100,7 +82,7 @@
       <div class="container center-box">
         <h2>Мои работы</h2>
         <p>Посмотреть исходный код этого сайта и другие мои проекты можно на GitHub.</p>
-        <a href="https://github.com/kseniya-kk/site-project" target="_blank" class="btn">Открыть GitHub</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn">Открыть GitHub</a>
       </div>
     </section>
 
@@ -113,33 +95,25 @@
               <span class="tag">Нейросети</span>
               <h3>Как ИИ меняет создание сайтов</h3>
               <p>Сейчас нейросети помогают программистам быстрее проверять код и придумывать идеи для оформления страниц.</p>
-              <div class="full-article">
-                <p>С помощью современных ИИ-инструментов можно за пару минут протестировать разные цветовые схемы, сгенерировать иконки и найти ошибки в верстке. При этом главный контроль, структура и финальная сборка проекта всё равно остаются за разработчиком.</p>
-              </div>
+              <div class="full-article"><p>С помощью современных ИИ-инструментов можно за пару минут протестировать разные цветовые схемы, сгенерировать иконки и найти ошибки в верстке. При этом главный контроль, структура и финальная сборка проекта всё равно остаются за разработчиком.</p></div>
             </div>
             <span class="link-more">Нажмите, чтобы прочитать →</span>
           </article>
-
           <article class="card blog-card">
             <div>
               <span class="tag">Веб-дизайн</span>
               <h3>Почему в моде простота</h3>
               <p>Сайты без лишнего шума и тяжелых эффектов загружаются быстрее и нравятся пользователям гораздо больше.</p>
-              <div class="full-article">
-                <p>Когда на странице много свободного места, понятные заголовки и одна главная кнопка действия, посетитель сразу понимает, куда нажать. Такой подход повышает доверие к компании и помогает быстрее оформить заказ.</p>
-              </div>
+              <div class="full-article"><p>Когда на странице много свободного места, понятные заголовки и одна главная кнопка действия, посетитель сразу понимает, куда нажать. Такой подход повышает доверие к компании и помогает быстрее оформить заказ.</p></div>
             </div>
             <span class="link-more">Нажмите, чтобы прочитать →</span>
           </article>
-
           <article class="card blog-card">
             <div>
               <span class="tag">Разработка</span>
               <h3>Адаптивность под смартфоны</h3>
               <p>Больше половины людей заходят на сайты с телефона, поэтому мобильная версия сегодня важнее компьютерной.</p>
-              <div class="full-article">
-                <p>Современная верстка строится по принципу Mobile First: сначала продумывается удобное меню и крупные кнопки для экрана смартфона, а затем сетка красиво расширяется для планшетов и ноутбуков.</p>
-              </div>
+              <div class="full-article"><p>Современная верстка строится по принципу Mobile First: сначала продумывается удобное меню и крупные кнопки для экрана смартфона, а затем сетка красиво расширяется для планшетов и ноутбуков.</p></div>
             </div>
             <span class="link-more">Нажмите, чтобы прочитать →</span>
           </article>
@@ -152,22 +126,16 @@
         <h2>Вопросы и цены</h2>
         <div class="faq-list">
           <div class="faq-item">
-            <button class="faq-question">Сколько стоит сделать сайт?</button>
-            <div class="faq-answer">
-              <p>Простой одностраничный сайт стоит от 25 000 рублей, интернет-магазин — от 60 000 рублей.</p>
-            </div>
+            <button type="button" class="faq-question">Сколько стоит сделать сайт?</button>
+            <div class="faq-answer"><p>Простой одностраничный сайт стоит от 25 000 рублей, интернет-магазин — от 60 000 рублей.</p></div>
           </div>
           <div class="faq-item">
-            <button class="faq-question">Сколько времени уходит на работу?</button>
-            <div class="faq-answer">
-              <p>В среднем от 10 до 20 дней, всё зависит от объема страниц.</p>
-            </div>
+            <button type="button" class="faq-question">Сколько времени уходит на работу?</button>
+            <div class="faq-answer"><p>В среднем от 10 до 20 дней, всё зависит от объема страниц.</p></div>
           </div>
           <div class="faq-item">
-            <button class="faq-question">Сайт точно откроется на телефоне?</button>
-            <div class="faq-answer">
-              <p>Да, мы проверяем верстку на разных экранах: от небольших смартфонов до широких мониторов.</p>
-            </div>
+            <button type="button" class="faq-question">Сайт точно откроется на телефоне?</button>
+            <div class="faq-answer"><p>Да, мы проверяем верстку на разных экранах: от небольших смартфонов до широких мониторов.</p></div>
           </div>
         </div>
       </div>
@@ -200,7 +168,6 @@
       </div>
     </section>
   </main>
-
     <footer class="footer">
     <div class="container footer-wrap">
       <div>
@@ -210,8 +177,8 @@
       <div>
         <p>Почта: info@webstudio.ru | Тел: +7 (999) 111-22-33</p>
         <p>
-          <a href="https://github.com/kseniya-kk/site-project" target="_blank">Telegram</a> | 
-          <a href="https://github.com/kseniya-kk/site-project" target="_blank">GitHub</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">Telegram</a> | 
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
         </p>
       </div>
     </div>
@@ -225,6 +192,110 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <button type="button" class="cms-trigger" id="openAdminBtn">
+    <span class="cms-dot"></span> Studio CMS
+  </button>
+
+  <div class="modal" id="adminLoginModal">
+    <div class="modal-box cms-login-box">
+      <button type="button" class="cms-icon-close" id="closeAdminLogin">✕</button>
+      <span class="cms-badge">ДОСТУП В ПАНЕЛЬ</span>
+      <h3>WebStudio CMS</h3>
+      <p class="cms-login-hint">Введите пароль администратора для запуска визуального редактора (пароль: <code>admin</code>)</p>
+      <div class="cms-pass-wrap">
+        <input type="password" id="adminPassInput" placeholder="Введите пароль...">
+        <button type="button" class="cms-eye-btn" id="togglePassVisibility" title="Показать пароль">👁️</button>
+      </div>
+      <span class="error" id="adminPassError"></span>
+      <button type="button" class="cms-btn-primary" id="adminLoginSubmit" style="width: 100%; margin-top: 14px;">Войти в систему →</button>
+    </div>
+  </div>
+
+  <aside class="cms-drawer" id="adminDrawer">
+    <div class="cms-header">
+      <div>
+        <span class="cms-status-live">● LIVE РЕДАКТОР</span>
+        <h3>WebStudio CMS</h3>
+      </div>
+      <button type="button" class="cms-icon-close" id="closeAdminDrawer">✕</button>
+    </div>
+
+    <div class="cms-tabs">
+      <button type="button" class="cms-tab active" data-tab="tab-text">Текст</button>
+      <button type="button" class="cms-tab" data-tab="tab-style">Фон и вид</button>
+      <button type="button" class="cms-tab" data-tab="tab-export">Экспорт</button>
+    </div>
+
+    <div class="cms-body">
+      <div class="cms-tab-content active" id="tab-text">
+        <div class="cms-field">
+          <label for="editHeroTitle">Главный заголовок (H1)</label>
+          <textarea id="editHeroTitle" rows="2"></textarea>
+        </div>
+        <div class="cms-field">
+          <label for="editHeroSubtitle">Подзаголовок (описание)</label>
+          <textarea id="editHeroSubtitle" rows="3"></textarea>
+        </div>
+        <div class="cms-field">
+          <label for="editHeroBtn">Текст на главной кнопке</label>
+          <input type="text" id="editHeroBtn">
+        </div>
+        <div class="cms-field">
+          <label>Акцентный цвет кнопки</label>
+          <div class="cms-color-row">
+            <input type="color" id="editHeroBtnColor" value="#2b6cb0">
+            <span id="colorHexLabel">#2b6cb0</span>
+            <button type="button" class="cms-mini-btn" id="resetBtnColor">По умолчанию</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cms-tab-content" id="tab-style">
+        <div class="cms-field">
+          <label>Предпросмотр фона</label>
+          <div class="cms-img-preview" id="cmsImgPreview"></div>
+        </div>
+        <div class="cms-field">
+          <label for="editHeroImgUrl">Прямая ссылка на фото (URL)</label>
+          <input type="text" id="editHeroImgUrl" placeholder="https://...">
+        </div>
+        <div class="cms-field">
+          <label for="editHeroImgFile" class="cms-file-label">📁 Выбрать файл с компьютера / телефона</label>
+          <input type="file" id="editHeroImgFile" accept="image/*" style="display: none;">
+        </div>
+        <div class="cms-field">
+          <div class="cms-range-header">
+            <label for="editHeroOverlay">Затемнение фона (читаемость)</label>
+            <span id="overlayValueLabel">60%</span>
+          </div>
+          <input type="range" id="editHeroOverlay" min="10" max="90" value="60">
+        </div>
+        <div class="cms-field cms-switch-row">
+          <label for="editHeroGrid">Наложить технологичную сетку</label>
+          <input type="checkbox" id="editHeroGrid" class="cms-toggle">
+        </div>
+      </div>
+
+      <div class="cms-tab-content" id="tab-export">
+        <p class="cms-hint-text">Изменения автоматически сохраняются в вашем браузере. Чтобы опубликовать их для всех посетителей на GitHub, скопируйте блок ниже и замените им блок <code>defaultHeroData</code> в файле <b>script.js</b>:</p>
+        <div class="cms-field">
+          <textarea id="cmsExportCode" class="cms-code-area" rows="8" readonly></textarea>
+        </div>
+        <button type="button" class="cms-btn-secondary" id="copyExportBtn">📋 Скопировать настройки</button>
+        <p class="cms-toast" id="copyToast" style="margin-top: 8px;"></p>
+      </div>
+    </div>
+
+    <div class="cms-footer">
+      <div class="cms-toast" id="adminSaveMsg"></div>
+      <div class="cms-footer-btns">
+        <button type="button" class="cms-btn-primary" id="saveAdminBtn">💾 Сохранить</button>
+        <button type="button" class="cms-btn-danger" id="resetAdminBtn">Сброс</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>
+
