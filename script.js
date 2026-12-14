@@ -1,16 +1,15 @@
 const ADMIN_PASSWORD = 'admin';
-const STORAGE_KEY = 'webstudio_cms_v21';
+const STORAGE_KEY = 'webstudio_cms_v25';
 
-const P_HOST = ['https:/', 'https://pexels.com'].join('/');
-const P_PATH = '/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1600';
+const fallbackLaptopSvg = "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1200 700'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='700' fill='url(%23g)'/%3E%3Crect x='250' y='110' width='700' height='430' rx='18' fill='%23020617' stroke='%23334155' stroke-width='8'/%3E%3Ccircle cx='285' cy='140' r='6' fill='%23ef4444'/%3E%3Ccircle cx='307' cy='140' r='6' fill='%23f59e0b'/%3E%3Ccircle cx='329' cy='140' r='6' fill='%2310b981'/%3E%3Crect x='285' y='180' width='220' height='14' rx='7' fill='%2338bdf8' opacity='0.8'/%3E%3Crect x='315' y='215' width='340' height='14' rx='7' fill='%2394a3b8' opacity='0.5'/%3E%3Crect x='315' y='250' width='280' height='14' rx='7' fill='%23818cf8' opacity='0.7'/%3E%3Crect x='345' y='285' width='390' height='14' rx='7' fill='%2334d399' opacity='0.6'/%3E%3Crect x='315' y='320' width='250' height='14' rx='7' fill='%2394a3b8' opacity='0.5'/%3E%3Crect x='285' y='355' width='180' height='14' rx='7' fill='%2338bdf8' opacity='0.8'/%3E%3Cpath d='M180 540h840l-40 36H220z' fill='%23475569'/%3E%3C/svg%3E";
 
 const defaultHeroData = {
   title: 'Делаем сайты, которые приносят клиентов',
   subtitle: 'Разрабатываем современные лендинги, интернет-магазины и помогаем продвинуть их в поиске.',
   btnText: 'Оставить заявку',
   btnColor: '#2b6cb0',
-  bgUrl: P_HOST + P_PATH,
-  overlayOpacity: 60
+  bgUrl: fallbackLaptopSvg,
+  overlayOpacity: 40
 };
 
 const heroBg = document.getElementById('heroBg');
@@ -27,7 +26,7 @@ function applyHeroData(data) {
   const bgImageSrc = (data.bgUrl && data.bgUrl.trim() !== '') ? data.bgUrl : defaultHeroData.bgUrl;
   const alphaTop = (data.overlayOpacity / 100).toFixed(2);
   const alphaBottom = Math.min(0.95, (data.overlayOpacity / 100) + 0.1).toFixed(2);
-  heroBg.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, ${alphaTop}), rgba(15, 23, 42, ${alphaBottom})), url('${bgImageSrc}')`;
+  heroBg.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, ${alphaTop}), rgba(15, 23, 42, ${alphaBottom})), url("${bgImageSrc}")`;
 }
 
 function loadHeroData() {
@@ -79,7 +78,6 @@ const resetAdminBtn = document.getElementById('resetAdminBtn');
 const adminSaveMsg = document.getElementById('adminSaveMsg');
 
 let isAdminAuthenticated = false;
-
 function updateExportTextarea() {
   const cleanExport = { ...draftData };
   if (cleanExport.bgUrl.startsWith('data:')) cleanExport.bgUrl = 'ВСТАВЬТЕ_ССЫЛКУ_НА_КАРТИНКУ_СЮДА';
@@ -95,7 +93,7 @@ function openEditor() {
   colorHexLabel.textContent = draftData.btnColor;
 
   editHeroImgUrl.value = draftData.bgUrl.startsWith('data:') ? '' : draftData.bgUrl;
-  cmsImgPreview.style.backgroundImage = `url('${draftData.bgUrl}')`;
+  cmsImgPreview.style.backgroundImage = `url("${draftData.bgUrl}")`;
   editHeroImgFile.value = '';
   editHeroOverlay.value = draftData.overlayOpacity;
   overlayValueLabel.textContent = `${draftData.overlayOpacity}%`;
@@ -142,6 +140,7 @@ function checkAdminPassword() {
 adminLoginSubmit.addEventListener('click', checkAdminPassword);
 adminPassInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAdminPassword(); });
 closeAdminDrawer.addEventListener('click', () => { applyHeroData(currentHeroData); adminDrawer.classList.remove('open'); });
+
 document.querySelectorAll('.cms-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.cms-tab').forEach(t => t.classList.remove('active'));
@@ -165,7 +164,7 @@ resetBtnColor.addEventListener('click', () => {
 
 editHeroImgUrl.addEventListener('input', (e) => {
   const url = e.target.value.trim();
-  if (url) { draftData.bgUrl = url; cmsImgPreview.style.backgroundImage = `url('${url}')`; applyHeroData(draftData); }
+  if (url) { draftData.bgUrl = url; cmsImgPreview.style.backgroundImage = `url("${url}")`; applyHeroData(draftData); }
 });
 
 editHeroImgFile.addEventListener('change', (e) => {
@@ -174,7 +173,7 @@ editHeroImgFile.addEventListener('change', (e) => {
   const reader = new FileReader();
   reader.onload = function(event) {
     draftData.bgUrl = event.target.result;
-    cmsImgPreview.style.backgroundImage = `url('${draftData.bgUrl}')`;
+    cmsImgPreview.style.backgroundImage = `url("${draftData.bgUrl}")`;
     applyHeroData(draftData);
   };
   reader.readAsDataURL(file);
