@@ -1,7 +1,7 @@
 const ADMIN_PASSWORD = 'admin';
 const STORAGE_KEY = 'webstudio_cms_v21';
 
-const P_HOST = 'https://pexels.com';
+const P_HOST = ['https:/', 'https://pexels.com'].join('/');
 const P_PATH = '/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1600';
 
 const defaultHeroData = {
