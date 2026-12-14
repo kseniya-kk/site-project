@@ -1,5 +1,5 @@
 const ADMIN_PASSWORD = 'admin';
-const STORAGE_KEY = 'webstudio_cms_v15';
+const STORAGE_KEY = 'webstudio_cms_v21';
 
 const P_HOST = 'https://pexels.com';
 const P_PATH = '/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1600';
@@ -27,7 +27,6 @@ function applyHeroData(data) {
   const bgImageSrc = (data.bgUrl && data.bgUrl.trim() !== '') ? data.bgUrl : defaultHeroData.bgUrl;
   const alphaTop = (data.overlayOpacity / 100).toFixed(2);
   const alphaBottom = Math.min(0.95, (data.overlayOpacity / 100) + 0.1).toFixed(2);
-
   heroBg.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, ${alphaTop}), rgba(15, 23, 42, ${alphaBottom})), url('${bgImageSrc}')`;
 }
 
@@ -56,7 +55,6 @@ const eyeClosedIcon = document.getElementById('eyeClosedIcon');
 const eyeOpenIcon = document.getElementById('eyeOpenIcon');
 const adminPassError = document.getElementById('adminPassError');
 const adminLoginSubmit = document.getElementById('adminLoginSubmit');
-
 const adminDrawer = document.getElementById('adminDrawer');
 const closeAdminDrawer = document.getElementById('closeAdminDrawer');
 
@@ -76,7 +74,6 @@ const overlayValueLabel = document.getElementById('overlayValueLabel');
 const cmsExportCode = document.getElementById('cmsExportCode');
 const copyExportBtn = document.getElementById('copyExportBtn');
 const copyToast = document.getElementById('copyToast');
-
 const saveAdminBtn = document.getElementById('saveAdminBtn');
 const resetAdminBtn = document.getElementById('resetAdminBtn');
 const adminSaveMsg = document.getElementById('adminSaveMsg');
@@ -85,9 +82,7 @@ let isAdminAuthenticated = false;
 
 function updateExportTextarea() {
   const cleanExport = { ...draftData };
-  if (cleanExport.bgUrl.startsWith('data:')) {
-    cleanExport.bgUrl = 'ВСТАВЬТЕ_ССЫЛКУ_НА_КАРТИНКУ_СЮДА';
-  }
+  if (cleanExport.bgUrl.startsWith('data:')) cleanExport.bgUrl = 'ВСТАВЬТЕ_ССЫЛКУ_НА_КАРТИНКУ_СЮДА';
   cmsExportCode.value = `const defaultHeroData = ${JSON.stringify(cleanExport, null, 2)};`;
 }
 
@@ -102,7 +97,6 @@ function openEditor() {
   editHeroImgUrl.value = draftData.bgUrl.startsWith('data:') ? '' : draftData.bgUrl;
   cmsImgPreview.style.backgroundImage = `url('${draftData.bgUrl}')`;
   editHeroImgFile.value = '';
-
   editHeroOverlay.value = draftData.overlayOpacity;
   overlayValueLabel.textContent = `${draftData.overlayOpacity}%`;
 
@@ -147,11 +141,7 @@ function checkAdminPassword() {
 
 adminLoginSubmit.addEventListener('click', checkAdminPassword);
 adminPassInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAdminPassword(); });
-
-closeAdminDrawer.addEventListener('click', () => {
-  applyHeroData(currentHeroData);
-  adminDrawer.classList.remove('open');
-});
+closeAdminDrawer.addEventListener('click', () => { applyHeroData(currentHeroData); adminDrawer.classList.remove('open'); });
 document.querySelectorAll('.cms-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.cms-tab').forEach(t => t.classList.remove('active'));
@@ -165,11 +155,7 @@ document.querySelectorAll('.cms-tab').forEach(tab => {
 editHeroTitle.addEventListener('input', (e) => { draftData.title = e.target.value; applyHeroData(draftData); });
 editHeroSubtitle.addEventListener('input', (e) => { draftData.subtitle = e.target.value; applyHeroData(draftData); });
 editHeroBtn.addEventListener('input', (e) => { draftData.btnText = e.target.value; applyHeroData(draftData); });
-editHeroBtnColor.addEventListener('input', (e) => {
-  draftData.btnColor = e.target.value;
-  colorHexLabel.textContent = e.target.value;
-  applyHeroData(draftData);
-});
+editHeroBtnColor.addEventListener('input', (e) => { draftData.btnColor = e.target.value; colorHexLabel.textContent = e.target.value; applyHeroData(draftData); });
 resetBtnColor.addEventListener('click', () => {
   draftData.btnColor = defaultHeroData.btnColor;
   editHeroBtnColor.value = defaultHeroData.btnColor;
@@ -179,11 +165,7 @@ resetBtnColor.addEventListener('click', () => {
 
 editHeroImgUrl.addEventListener('input', (e) => {
   const url = e.target.value.trim();
-  if (url) {
-    draftData.bgUrl = url;
-    cmsImgPreview.style.backgroundImage = `url('${url}')`;
-    applyHeroData(draftData);
-  }
+  if (url) { draftData.bgUrl = url; cmsImgPreview.style.backgroundImage = `url('${url}')`; applyHeroData(draftData); }
 });
 
 editHeroImgFile.addEventListener('change', (e) => {
@@ -265,10 +247,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     privacyModal.classList.remove('show');
     adminLoginModal.classList.remove('show');
-    if (adminDrawer.classList.contains('open')) {
-      applyHeroData(currentHeroData);
-      adminDrawer.classList.remove('open');
-    }
+    if (adminDrawer.classList.contains('open')) { applyHeroData(currentHeroData); adminDrawer.classList.remove('open'); }
     nav.classList.remove('open');
   }
 });
@@ -282,21 +261,9 @@ form.addEventListener('submit', (e) => {
   document.getElementById('agreeError').textContent = '';
   document.getElementById('successMsg').textContent = '';
 
-  if (document.getElementById('name').value.trim() === '') {
-    document.getElementById('nameError').textContent = 'Введите ваше имя';
-    isValid = false;
-  }
+  if (document.getElementById('name').value.trim() === '') { document.getElementById('nameError').textContent = 'Введите ваше имя'; isValid = false; }
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(document.getElementById('email').value.trim())) {
-    document.getElementById('emailError').textContent = 'Введите правильный Email';
-    isValid = false;
-  }
-  if (!document.getElementById('agree').checked) {
-    document.getElementById('agreeError').textContent = 'Необходимо дать согласие на обработку данных';
-    isValid = false;
-  }
-  if (isValid) {
-    document.getElementById('successMsg').textContent = 'Заявка успешно отправлена!';
-    form.reset();
-  }
+  if (!emailPattern.test(document.getElementById('email').value.trim())) { document.getElementById('emailError').textContent = 'Введите правильный Email'; isValid = false; }
+  if (!document.getElementById('agree').checked) { document.getElementById('agreeError').textContent = 'Необходимо дать согласие на обработку данных'; isValid = false; }
+  if (isValid) { document.getElementById('successMsg').textContent = 'Заявка успешно отправлена!'; form.reset(); }
 });
