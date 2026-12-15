@@ -1,22 +1,47 @@
 const ADMIN_PASSWORD = 'admin';
-const STORAGE_KEY = 'webstudio_cms_v26';
+const STORAGE_KEY = 'webstudio_cms_v28';
 
-const realLaptopPhoto = String.fromCharCode(
-  104,116,116,112,115,58,47,47,105,109,97,103,101,115,46,112,101,120,101,108,115,46,99,111,109,47,
-  112,104,111,116,111,115,47,53,52,54,56,49,57,47,112,101,120,101,108,115,45,112,104,111,116,111,45,
-  53,52,54,56,49,57,46,106,112,101,103,63,97,117,116,111,61,99,111,109,112,114,101,115,115,38,99,115,
-  61,116,105,110,121,115,114,103,98,38,119,61,49,54,48,48
-);
+function createPixelArtBg() {
+  const c = document.createElement('canvas');
+  c.width = 1200;
+  c.height = 600;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, 1200, 600);
+
+  const colors = ['#1e293b', '#1d4ed8', '#2563eb', '#38bdf8', '#0284c7'];
+  const size = 40;
+  for (let y = 0; y < 600; y += size) {
+    for (let x = 0; x < 1200; x += size) {
+      const idx = (x * 7 + y * 13) % 11;
+      if (idx < colors.length) {
+        ctx.fillStyle = colors[idx];
+        ctx.globalAlpha = 0.25;
+        ctx.fillRect(x + 3, y + 3, size - 6, size - 6);
+      }
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.globalAlpha = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, size, size);
+    }
+  }
+
+  ctx.fillStyle = 'rgba(248, 250, 252, 0.65)';
+  ctx.font = '14px Arial, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('Фотография: графическая сетка проекта', 1175, 578);
+
+  return c.toDataURL('image/png');
+}
 
 const defaultHeroData = {
   title: 'Делаем сайты, которые приносят клиентов',
   subtitle: 'Разрабатываем современные лендинги, интернет-магазины и помогаем продвинуть их в поиске.',
   btnText: 'Оставить заявку',
   btnColor: '#2b6cb0',
-  bgUrl: realLaptopPhoto,
-  overlayOpacity: 55
+  bgUrl: createPixelArtBg(),
+  overlayOpacity: 35
 };
-
 
 const heroBg = document.getElementById('heroBg');
 const heroTitle = document.getElementById('heroTitle');
