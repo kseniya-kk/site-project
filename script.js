@@ -1,5 +1,5 @@
 const ADMIN_PASSWORD = 'admin';
-const STORAGE_KEY = 'webstudio_cms_v28';
+const STORAGE_KEY = 'webstudio_cms_v36';
 
 function createPixelArtBg() {
   const c = document.createElement('canvas');
@@ -26,11 +26,6 @@ function createPixelArtBg() {
     }
   }
 
-  ctx.fillStyle = 'rgba(248, 250, 252, 0.65)';
-  ctx.font = '14px Arial, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('Фотография: графическая сетка проекта', 1175, 578);
-
   return c.toDataURL('image/png');
 }
 
@@ -54,10 +49,11 @@ function applyHeroData(data) {
   heroBtn.textContent = data.btnText;
   heroBtn.style.backgroundColor = data.btnColor;
 
-  const bgImageSrc = (data.bgUrl && data.bgUrl.trim() !== '') ? data.bgUrl : defaultHeroData.bgUrl;
+  const rawUrl = (data.bgUrl && data.bgUrl.trim() !== '') ? data.bgUrl.trim() : defaultHeroData.bgUrl;
+  const safeUrl = rawUrl.replace(/["']/g, '');
   const alphaTop = (data.overlayOpacity / 100).toFixed(2);
   const alphaBottom = Math.min(0.95, (data.overlayOpacity / 100) + 0.1).toFixed(2);
-  heroBg.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, ${alphaTop}), rgba(15, 23, 42, ${alphaBottom})), url("${bgImageSrc}")`;
+  heroBg.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, ${alphaTop}), rgba(15, 23, 42, ${alphaBottom})), url("${safeUrl}")`;
 }
 
 function loadHeroData() {
@@ -124,7 +120,7 @@ function openEditor() {
   colorHexLabel.textContent = draftData.btnColor;
 
   editHeroImgUrl.value = draftData.bgUrl.startsWith('data:') ? '' : draftData.bgUrl;
-  cmsImgPreview.style.backgroundImage = `url("${draftData.bgUrl}")`;
+  cmsImgPreview.style.backgroundImage = `url("${draftData.bgUrl.replace(/["']/g, '')}")`;
   editHeroImgFile.value = '';
   editHeroOverlay.value = draftData.overlayOpacity;
   overlayValueLabel.textContent = `${draftData.overlayOpacity}%`;
@@ -195,7 +191,11 @@ resetBtnColor.addEventListener('click', () => {
 
 editHeroImgUrl.addEventListener('input', (e) => {
   const url = e.target.value.trim();
-  if (url) { draftData.bgUrl = url; cmsImgPreview.style.backgroundImage = `url("${url}")`; applyHeroData(draftData); }
+  if (url) {
+    draftData.bgUrl = url;
+    cmsImgPreview.style.backgroundImage = `url("${url.replace(/["']/g, '')}")`;
+    applyHeroData(draftData);
+  }
 });
 
 editHeroImgFile.addEventListener('change', (e) => {
@@ -203,9 +203,19 @@ editHeroImgFile.addEventListener('change', (e) => {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(event) {
-    draftData.bgUrl = event.target.result;
-    cmsImgPreview.style.backgroundImage = `url("${draftData.bgUrl}")`;
-    applyHeroData(draftData);
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxW = 1400;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      draftData.bgUrl = canvas.toDataURL('image/jpeg', 0.8);
+      cmsImgPreview.style.backgroundImage = `url("${draftData.bgUrl}")`;
+      applyHeroData(draftData);
+    };
+    img.src = event.target.result;
   };
   reader.readAsDataURL(file);
 });
@@ -232,7 +242,7 @@ saveAdminBtn.addEventListener('click', () => {
     adminSaveMsg.textContent = 'Изменения успешно сохранены.';
   } catch (err) {
     adminSaveMsg.style.color = '#f87171';
-    adminSaveMsg.textContent = 'Фото слишком большое для памяти браузера. Вставьте ссылку.';
+    adminSaveMsg.textContent = 'Не удалось сохранить фото. Попробуйте другое изображение.';
   }
 });
 
